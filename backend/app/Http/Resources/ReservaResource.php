@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-
+use Carbon\Carbon;
 class ReservaResource extends JsonResource
 {
     /**
@@ -16,9 +16,10 @@ class ReservaResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'fecha' => $this->fecha,
-            'hora_inicio' => $this->hora_inicio,
-            'hora_fin' => $this->hora_fin,
+            'fecha' => $this->fecha ? $this->fecha->format('d/m/Y') : null,
+            'hora_inicio' => $this->hora_inicio ? Carbon::parse($this->hora_inicio)->format('H:i') : null,
+
+            'hora_fin' => $this->hora_fin ? Carbon::parse($this->hora_fin)->format('H:i') : null,
             'estado' => $this->estado,
             'precio' => $this->precio,
 

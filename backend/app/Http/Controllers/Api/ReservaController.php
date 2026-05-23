@@ -9,6 +9,7 @@ use App\Http\Requests\StoreReservaRequest;
 use App\Services\ReservaService;
 use App\Http\Resources\ReservaResource;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log; 
 use App\Http\Requests\UpdateReservaRequest;
 use Exception;
 
@@ -34,8 +35,8 @@ class ReservaController extends Controller
        
         $id = $request->user()->id;
 
-        $reservas = Reserva::where('user_id', $id)
-        ->with(['pista', 'user'])
+        $reservas = Reserva::where('usuario_id', $id)
+        ->with(['pista', 'usuario'])
         ->get();
         return ReservaResource::collection($reservas);
     }
@@ -44,10 +45,15 @@ class ReservaController extends Controller
      * Valida los datos con el StoreReservaRequest y llama al servicio para crear la reserva
      */
     public function store(StoreReservaRequest $request)
-    { try{
+    {
+        Log::info('Usuario autenticado: ',['user' => $request->user()]);
+        Log::info('Datos recibidos: ',['datos' => $request->all()]);
+        Log::info('Datos validados: ',['datos' => $request->validated()]);
+        try{
         $reserva = $this->reservaService->crearReserva($request->validated(), $request->user());
         return new ReservaResource($reserva);
     }catch(Exception $e){
+        Log::error("Error al crear reserva: ",['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
         return response()->json([
             'message' => 'Error al crear la reserva',
             'error' => $e->getMessage(),

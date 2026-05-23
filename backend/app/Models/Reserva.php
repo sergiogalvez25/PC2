@@ -23,9 +23,9 @@ class Reserva extends Model
     ];
     protected $casts = [
         'fecha' => 'date',
-        'hora_inicio' => 'datetime:H:i:',
-        'hora_fin' => 'datetime:H:i:',
-        'precio' => 'decimal:2',
+        'hora_inicio' => 'datetime:H:i',
+        'hora_fin' => 'datetime:H:i',
+        'precio' => 'float',
     ];
     public function pista()
     {
