@@ -1,0 +1,144 @@
+<!-- Header -->
+<nav class="bg-surface/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+        <div class="font-display-lg text-display-lg font-black tracking-tighter text-primary">
+            PADELPRO
+        </div>
+        <div class="flex items-center gap-stack-md">
+            <button class="text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">account_circle</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main class="min-h-[calc(100vh-80px)] flex flex-col md:flex-row">
+
+    <!-- Lado izquierdo - Imagen -->
+    <section class="relative w-full md:w-1/2 min-h-[400px] md:min-h-0 overflow-hidden">
+        <img alt="Acción de Padel Profesional" class="absolute inset-0 w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuJT9rYXHXF01gwU30gyY_9Y_V2UMOgUt_fIRkgk0fg9py8KLTsjfY2TUs_XvurGk1086mEjLFhHobDOurc1ucTTZKOStC7Uhwncf6yKqyfFjUCJ2uFT_jDCj71OTTBkJPpXFFAlFHrqwg0NsIz4XPOs0D8BiZ0h3hmUc_ICEgyJtoY8aemhzi3xIgzRTIXQU5EdDs5qLegv3kJ-4hI-FNJNi2-DXpp7M6zQCgLhDqVQuxKpchi-pddAWd8J8xb1qH-ydPwf9mJg" />
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-on-secondary-fixed/80 via-on-secondary-fixed/20 to-transparent flex flex-col justify-end p-margin-desktop">
+            <h1 class="font-headline-lg text-headline-lg text-white mb-stack-sm max-w-md">
+                Tu camino a la cima empieza hoy
+            </h1>
+            <p class="text-white/80 font-body-lg text-body-lg max-w-sm">
+                Únete a la comunidad de padel más competitiva y profesional.
+            </p>
+        </div>
+    </section>
+
+    <!-- Lado derecho - Formulario -->
+    <section
+        class="w-full md:w-1/2 bg-surface-container-lowest flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+        <div class="w-full max-w-md space-y-stack-lg">
+
+            <header class="text-center md:text-left space-y-stack-sm">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Página de Registro</h2>
+                <p class="text-secondary font-body-md text-body-md">Completa tus datos para empezar a jugar.</p>
+            </header>
+
+            <!-- Mensaje de error -->
+            @if(error) {
+            <div class="bg-error-container text-on-error-container px-4 py-3 rounded-lg font-body-md">
+                {{ error }}
+            </div>
+            }
+
+            <div class="space-y-stack-md">
+
+                <!-- Nombre -->
+                <div class="space-y-2">
+                    <label class="font-label-bold text-label-bold text-on-surface-variant block">Nombre de
+                        usuario</label>
+                    <div class="relative flex items-center accent-glow">
+                        <span class="material-symbols-outlined absolute left-4 text-outline">person</span>
+                        <input type="text" [(ngModel)]="name" placeholder="Ej: PadelMaster24"
+                            class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container text-on-surface font-body-md placeholder:text-outline-variant" />
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="space-y-2">
+                    <label class="font-label-bold text-label-bold text-on-surface-variant block">Email</label>
+                    <div class="relative flex items-center accent-glow">
+                        <span class="material-symbols-outlined absolute left-4 text-outline">mail</span>
+                        <input type="email" [(ngModel)]="email" placeholder="nombre@ejemplo.com"
+                            class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container text-on-surface font-body-md placeholder:text-outline-variant" />
+                    </div>
+                </div>
+
+                <!-- Confirmar Email -->
+                <div class="space-y-2">
+                    <label class="font-label-bold text-label-bold text-on-surface-variant block">Confirmar Email</label>
+                    <div class="relative flex items-center accent-glow">
+                        <span class="material-symbols-outlined absolute left-4 text-outline">alternate_email</span>
+                        <input type="email" [(ngModel)]="emailConfirmacion" placeholder="Repite tu email"
+                            class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container text-on-surface font-body-md placeholder:text-outline-variant" />
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-2">
+                    <label class="font-label-bold text-label-bold text-on-surface-variant block">Contraseña</label>
+                    <div class="relative flex items-center accent-glow">
+                        <span class="material-symbols-outlined absolute left-4 text-outline">lock</span>
+                        <input type="password" [(ngModel)]="password" placeholder="••••••••"
+                            class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container text-on-surface font-body-md placeholder:text-outline-variant" />
+                    </div>
+                </div>
+
+                <!-- Confirmar Password -->
+                <div class="space-y-2">
+                    <label class="font-label-bold text-label-bold text-on-surface-variant block">Confirmar
+                        Contraseña</label>
+                    <div class="relative flex items-center accent-glow">
+                        <span class="material-symbols-outlined absolute left-4 text-outline">lock</span>
+                        <input type="password" [(ngModel)]="passwordConfirmacion" placeholder="••••••••"
+                            class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container text-on-surface font-body-md placeholder:text-outline-variant" />
+                    </div>
+                </div>
+
+                <div class="pt-stack-md">
+                    <button (click)="register()" [disabled]="cargando"
+                        class="w-full bg-primary-container text-on-secondary-fixed py-4 px-stack-lg rounded-lg font-headline-md text-headline-md uppercase tracking-wide hover:brightness-110 active:scale-95 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ cargando ? 'Creando cuenta...' : 'Crear Cuenta' }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center pt-stack-sm">
+                <a routerLink="/login"
+                    class="text-secondary font-body-md text-body-md hover:text-primary transition-colors flex items-center justify-center gap-1">
+                    ¿Ya tienes una cuenta?
+                    <span class="font-bold border-b border-primary-container">Iniciar Sesión</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-secondary w-full">
+    <div
+        class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md text-primary-fixed mb-stack-md md:mb-0">PADELPRO</div>
+        <div class="flex flex-wrap justify-center gap-stack-lg mb-stack-md md:mb-0">
+            <a href="#"
+                class="text-on-secondary/80 hover:text-primary-fixed transition-colors font-body-md">Privacidad</a>
+            <a href="#"
+                class="text-on-secondary/80 hover:text-primary-fixed transition-colors font-body-md">Términos</a>
+            <a href="#"
+                class="text-on-secondary/80 hover:text-primary-fixed transition-colors font-body-md">Contacto</a>
+            <a href="#" class="text-on-secondary/80 hover:text-primary-fixed transition-colors font-body-md">Soporte</a>
+        </div>
+        <div class="text-on-secondary/80 font-body-md text-center md:text-right">
+            © 2024 PADELPRO High Performance. All rights reserved.
+        </div>
+    </div>
+</footer>

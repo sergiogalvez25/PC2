@@ -1,0 +1,150 @@
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 glass-header border-b border-outline-variant/30 shadow-sm">
+    <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+        <h1 class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">PADELPRO</h1>
+        <nav class="hidden md:flex gap-gutter items-center absolute left-1/2 -translate-x-1/2">
+            <a routerLink="/inicio"
+                class="font-label-bold text-label-bold text-primary font-bold border-b-2 border-primary py-2">Inicio</a>
+            <a routerLink="/reservar"
+                class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors py-2">Reservar</a>
+            <a routerLink="/perfil"
+                class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors py-2">Mi
+                Perfil</a>
+        </nav>
+        <div class="w-32 hidden md:block"></div>
+    </div>
+</header>
+
+<main class="pt-16 pb-24">
+
+    <!-- Hero -->
+    <section class="relative w-full h-[614px] md:h-[716px] overflow-hidden">
+        <div class="absolute inset-0">
+            <img alt="Padel High Performance" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiwk6e4ZQeh6a4E-WddxLvv2DtmJ92QbHBLpgQdPrcy618qRT3IP333dCI8bvd65SL7hvnrLai4WSXgYRaBD7V2xBN3R5v1LtaPgtxPYH62C75OVeXGSggJFNYvwVTXKGENvUEItSACluc0r0JN1h_VIGRXfmNAN-rO_bKZni3bluz-6L3PJRhqeOZ9mOc0qsLxFdu3lx3m-bFlclkqrW-Nz2lE4fnIMx4IbRoHZuBQrfi7nAj_47H-A2xQ453t1ab_THZGXNjSw" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"></div>
+        </div>
+        <div class="relative h-full flex items-center px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+            <div class="max-w-2xl text-white">
+                <span
+                    class="inline-block accent-gradient text-on-primary-fixed px-3 py-1 font-label-bold text-label-bold rounded mb-4">MÁXIMO
+                    RENDIMIENTO</span>
+                <h2 class="font-display-lg text-display-lg hero-text-shadow mb-6">SUPERA TUS LÍMITES EN CADA SET</h2>
+                <p class="font-body-lg text-body-lg mb-8 text-white/90">Reserva las mejores pistas con tecnología de
+                    vanguardia y lleva tu juego al siguiente nivel.</p>
+                <div class="flex gap-stack-md">
+                    <button routerLink="/reservar"
+                        class="bg-primary-container text-on-primary-container px-8 py-4 rounded-lg font-headline-md text-headline-md font-bold hover:scale-105 transition-transform">
+                        RESERVAR AHORA
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+            <div class="w-12 h-1 bg-primary-container rounded-full"></div>
+            <div class="w-8 h-1 bg-white/30 rounded-full"></div>
+            <div class="w-8 h-1 bg-white/30 rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- Pabellones -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto mt-stack-lg space-y-12">
+
+        @for(pabellon of pabellones; track pabellon.id) {
+        <article
+            class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+            <div class="flex flex-col md:flex-row">
+
+                <!-- Imagen -->
+                <div class="md:w-1/2 h-64 md:h-auto overflow-hidden">
+                    <img [alt]="pabellon.nombre_pabellon"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        src="assets/pabellon-default.jpg" />
+                </div>
+
+                <!-- Info -->
+                <div class="md:w-1/2 p-8 flex flex-col justify-center kinetic-border">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-headline-lg text-headline-lg text-secondary mb-1">{{
+                                pabellon.nombre_pabellon }}</h3>
+                            <p class="text-on-surface-variant font-label-bold">{{ pabellon.pistas?.length }} pistas</p>
+                        </div>
+                        <span class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-bold">
+                            {{ pabellon.pistas?.[0]?.precio }}€/h
+                        </span>
+                    </div>
+
+                    <!-- Pistas -->
+                    <ul class="space-y-3 mb-8">
+                        @for(pista of pabellon.pistas; track pista.id) {
+                        <li class="flex items-center gap-2 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                            <span>{{ pista.nombre_pista }} - {{ pista.tipo_pista }}</span>
+                        </li>
+                        }
+                    </ul>
+
+                    <button (click)="irAReservar(pabellon.id)"
+                        class="w-full md:w-max bg-secondary text-white px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-secondary/90 transition-colors uppercase">
+                        Ver Disponibilidad
+                    </button>
+                </div>
+
+            </div>
+        </article>
+        }
+
+    </section>
+</main>
+
+<!-- FAB -->
+<button routerLink="/reservar"
+    class="fixed bottom-24 right-4 md:bottom-10 md:right-10 z-[60] accent-gradient text-on-primary-container px-6 py-4 rounded-full shadow-lg flex items-center gap-2 font-headline-md text-headline-md font-bold active:scale-90 transition-all">
+    <span class="material-symbols-outlined">event_available</span>
+    <span>Reservar pista</span>
+</button>
+
+<!-- Bottom Nav Mobile -->
+<nav
+    class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline-variant/20 bg-surface/90 backdrop-blur-lg">
+    <div class="flex justify-around items-center h-20 px-4">
+        <a routerLink="/inicio"
+            class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-bold text-[10px] mt-1">Inicio</span>
+        </a>
+        <a routerLink="/reservar"
+            class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+            <span class="material-symbols-outlined">event_available</span>
+            <span class="font-label-bold text-[10px] mt-1">Reservas</span>
+        </a>
+        <a routerLink="/perfil"
+            class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-bold text-[10px] mt-1">Perfil</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full py-10 mt-stack-lg">
+    <div
+        class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-stack-md max-w-[1280px] mx-auto">
+        <div class="text-center md:text-left">
+            <span class="font-headline-md text-headline-md font-bold text-primary mb-2 block">PADELPRO</span>
+            <p class="font-body-md text-body-md text-on-surface-variant">© 2024 PADELPRO High Performance. Todos los
+                derechos reservados.</p>
+        </div>
+        <div class="flex gap-gutter">
+            <a href="#"
+                class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all">Privacidad</a>
+            <a href="#"
+                class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all">Términos</a>
+            <a href="#"
+                class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all">Soporte</a>
+            <a href="#"
+                class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:underline transition-all">Contacto</a>
+        </div>
+    </div>
+</footer>

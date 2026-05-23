@@ -1,0 +1,243 @@
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 glass-nav border-b border-outline-variant/30 shadow-sm">
+    <div
+        class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="flex items-center w-1/4">
+            <span class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">PADELPRO</span>
+        </div>
+        <nav class="hidden md:flex items-center justify-center gap-8 flex-grow">
+            <a routerLink="/inicio"
+                class="font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors">Inicio</a>
+            <a routerLink="/reservar"
+                class="font-label-bold text-label-bold text-primary font-bold border-b-2 border-primary px-3 py-2">Reservar</a>
+            <a routerLink="/perfil"
+                class="font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors">Mi
+                Perfil</a>
+        </nav>
+        <div class="flex items-center justify-end w-1/4"></div>
+    </div>
+</header>
+
+<main class="pt-24 pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+
+        <!-- Columna izquierda - Flujo de reserva -->
+        <div class="lg:col-span-8 flex flex-col gap-stack-lg">
+
+            <!-- 1️⃣ SELECCIÓN DE PABELLÓN -->
+            <section>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Selecciona un Pabellón</h2>
+                <div class="grid md:grid-cols-2 gap-stack-md">
+                    @for(pabellon of pabellones; track pabellon.id) {
+                    <div (click)="seleccionarPabellon(pabellon)"
+                        class="bg-surface-container-lowest p-stack-md rounded-xl shadow-[0_4px_20px_rgba(13,28,50,0.04)] border-2 flex items-center gap-stack-md cursor-pointer group transition-all"
+                        [class.border-primary-container]="pabellonSeleccionado?.id === pabellon.id"
+                        [class.active-ring]="pabellonSeleccionado?.id === pabellon.id"
+                        [class.border-outline-variant]="pabellonSeleccionado?.id !== pabellon.id">
+
+                        <div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+                            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                [alt]="pabellon.nombre_pabellon" src="assets/pabellon-default.jpg" />
+                        </div>
+
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span
+                                        class="font-label-bold text-label-bold bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-xs">
+                                        {{ pabellon.pistas?.[0]?.cubierta ? 'INTERIOR' : 'EXTERIOR' }}
+                                    </span>
+                                    <h3 class="font-headline-md text-headline-md mt-1">{{ pabellon.nombre_pabellon }}
+                                    </h3>
+                                </div>
+                                <span class="font-headline-md text-headline-md text-primary">
+                                    {{ pabellon.pistas?.[0]?.precio }}€/h
+                                </span>
+                            </div>
+                            <p class="text-on-surface-variant font-body-md">
+                                Superficie: {{ pabellon.pistas?.[0]?.tipo_pista }}
+                            </p>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </section>
+
+            <!-- 2️⃣ SELECTOR DE FECHA -->
+            @if(pabellonSeleccionado) {
+            <section>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Selecciona una Fecha</h2>
+                <div class="bg-surface-container-lowest p-gutter rounded-xl shadow-[0_4px_20px_rgba(13,28,50,0.04)]">
+                    <div class="flex items-center gap-4 overflow-x-auto pb-2">
+                        @for(dia of diasDisponibles; track dia.fecha) {
+                        <button (click)="seleccionarFecha(dia.fecha)"
+                            class="flex flex-col items-center justify-center min-w-[70px] py-4 rounded-lg transition-colors"
+                            [class.bg-primary-container]="fechaSeleccionada === dia.fecha"
+                            [class.text-on-primary-container]="fechaSeleccionada === dia.fecha"
+                            [class.bg-surface-container]="fechaSeleccionada !== dia.fecha">
+                            <span class="text-xs font-label-bold">{{ dia.diaSemana }}</span>
+                            <span class="text-xl font-bold">{{ dia.numeroDia }}</span>
+                            <span class="text-xs uppercase">{{ dia.mes }}</span>
+                        </button>
+                        }
+                    </div>
+                </div>
+            </section>
+            }
+
+            <!-- 3️⃣ FRANJAS HORARIAS -->
+            @if(fechaSeleccionada) {
+            <section>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Selecciona una Hora</h2>
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                    @for(hora of horasDisponibles; track hora) {
+                    <button (click)="seleccionarHora(hora)" class="py-3 px-2 rounded-lg font-bold transition-all"
+                        [class.bg-primary-container]="horaSeleccionada === hora"
+                        [class.text-on-primary-container]="horaSeleccionada === hora"
+                        [class.bg-surface-container-lowest]="horaSeleccionada !== hora"
+                        [class.border]="horaSeleccionada !== hora"
+                        [class.border-outline-variant]="horaSeleccionada !== hora">
+                        {{ hora }}
+                    </button>
+                    }
+                </div>
+            </section>
+            }
+
+            <!-- 4️⃣ PISTAS DISPONIBLES -->
+            @if(horaSeleccionada && pistasDisponibles.length > 0) {
+            <section>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Pistas Disponibles</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+                    @for(pista of pistasDisponibles; track pista.id) {
+                    <div (click)="seleccionarPista(pista)"
+                        class="p-gutter rounded-xl border-2 flex justify-between items-center cursor-pointer transition-all"
+                        [class.bg-primary-container]="pistaSeleccionada?.id === pista.id"
+                        [class.border-primary-container]="pistaSeleccionada?.id === pista.id"
+                        [class.bg-surface-container-lowest]="pistaSeleccionada?.id !== pista.id"
+                        [class.border-outline-variant]="pistaSeleccionada?.id !== pista.id">
+                        <div>
+                            <h4 class="font-headline-md text-headline-md">{{ pista.nombre_pista }}</h4>
+                            <p class="text-on-surface-variant text-sm">{{ pista.tipo_pista }}</p>
+                        </div>
+                        <span class="font-headline-md text-headline-md">{{ pista.precio }}€</span>
+                    </div>
+                    }
+                </div>
+            </section>
+            }
+
+        </div>
+
+        <!-- Columna derecha - Resumen -->
+        <div class="lg:col-span-4">
+            <aside class="sticky top-24 flex flex-col gap-stack-lg">
+                <section
+                    class="bg-surface-container-lowest p-gutter rounded-2xl shadow-[0_8px_30px_rgba(13,28,50,0.08)] border border-outline-variant/20">
+                    <h2
+                        class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">
+                        Resumen de Reserva</h2>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant">Pabellón</span>
+                            <span class="font-bold text-on-surface">{{ pabellonSeleccionado?.nombre_pabellon || '-'
+                                }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant">Pista</span>
+                            <span class="font-bold text-on-surface">{{ pistaSeleccionada?.nombre_pista || '-' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant">Fecha</span>
+                            <span class="font-bold text-on-surface">{{ fechaSeleccionada || '-' }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant">Hora</span>
+                            <span class="font-bold text-on-surface">
+                                {{ horaSeleccionada ? horaSeleccionada + ' - ' + horaFin : '-' }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-on-surface-variant">Duración</span>
+                            <span class="font-bold text-on-surface">1 hora</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container-low p-4 rounded-xl mb-8 flex justify-between items-center">
+                        <span class="font-headline-md text-headline-md text-on-surface">Total</span>
+                        <span class="font-display-lg text-display-lg text-primary">
+                            {{ pistaSeleccionada?.precio || 0 }}€
+                        </span>
+                    </div>
+
+                    <!-- Campo email -->
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <label class="font-label-bold text-label-bold text-on-surface-variant mb-2 block">
+                                CONFIRMAR EMAIL
+                            </label>
+                            <input type="email" [(ngModel)]="emailConfirmacion"
+                                placeholder="Introduce tu email para confirmar"
+                                class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low font-body-md focus:outline-none focus:border-primary" />
+                        </div>
+
+                        <button (click)="confirmarReserva()" [disabled]="!pistaSeleccionada || !emailConfirmacion"
+                            class="w-full py-4 bg-primary-container text-on-primary-container font-headline-md text-headline-md rounded-xl shadow-lg uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed">
+                            Confirmar Reserva
+                        </button>
+
+                        <a routerLink="/inicio"
+                            class="text-center text-on-surface-variant font-label-bold hover:text-error transition-colors pt-2 cursor-pointer">
+                            Cancelar
+                        </a>
+                    </div>
+                </section>
+
+                <div
+                    class="flex items-center gap-stack-md p-gutter bg-secondary-container/20 rounded-xl border border-secondary-container/30">
+                    <span class="material-symbols-outlined text-tertiary">info</span>
+                    <p class="text-sm text-on-secondary-container">Puedes cancelar tu reserva hasta 24 horas antes del
+                        inicio sin cargos adicionales.</p>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+</main>
+
+<!-- Bottom Nav Mobile -->
+<nav
+    class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 glass-nav border-t border-outline-variant/20 h-20 flex justify-around items-center px-4">
+    <a routerLink="/inicio"
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-bold text-[10px] mt-1">Inicio</span>
+    </a>
+    <a routerLink="/reservar"
+        class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+        <span class="material-symbols-outlined">event_available</span>
+        <span class="font-label-bold text-[10px] mt-1">Reservas</span>
+    </a>
+    <a routerLink="/perfil"
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+        <span class="material-symbols-outlined">person</span>
+        <span class="font-label-bold text-[10px] mt-1">Perfil</span>
+    </a>
+</nav>
+
+<!-- Footer -->
+<footer class="hidden md:block w-full bg-surface-container-highest py-16 mt-32">
+    <div
+        class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md">
+        <span class="font-headline-md text-headline-md font-bold text-primary">PADELPRO</span>
+        <div class="flex gap-8">
+            <a href="#" class="font-body-md text-on-surface-variant hover:text-primary transition-all">Privacidad</a>
+            <a href="#" class="font-body-md text-on-surface-variant hover:text-primary transition-all">Términos</a>
+            <a href="#" class="font-body-md text-on-surface-variant hover:text-primary transition-all">Soporte</a>
+            <a href="#" class="font-body-md text-on-surface-variant hover:text-primary transition-all">Contacto</a>
+        </div>
+        <p class="font-body-md text-on-surface-variant text-sm">© 2024 PADELPRO High Performance. Todos los derechos
+            reservados.</p>
+    </div>
+</footer>

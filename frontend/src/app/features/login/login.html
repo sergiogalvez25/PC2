@@ -1,0 +1,107 @@
+<!-- Header -->
+<nav class="bg-surface/80 backdrop-blur-md shadow-sm fixed top-0 left-0 right-0 z-50 h-20">
+    <div class="flex justify-between items-center px-margin-desktop h-full w-full max-w-container-max mx-auto">
+        <div class="font-display-lg text-display-lg font-black tracking-tighter text-primary">
+            PADELPRO
+        </div>
+        <div class="flex items-center gap-stack-md">
+            <button class="text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">account_circle</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow flex pt-20">
+    <div class="flex flex-col md:flex-row w-full min-h-[calc(100vh-80px)]">
+
+        <!-- Lado izquierdo - Imagen -->
+        <div class="hidden md:block w-1/2 relative overflow-hidden">
+            <img alt="Professional padel court" class="absolute inset-0 w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMhhm58QHd3LgCyNipo8MBPFNWy5hVoxGxAMPyRbCzAYYZz7STB3mpHbpyjOgKRqZ6KgntUJBdqFTayOYm6Y1NWKrswSDblVbZv64XYCr9TWYPIaeVM9RMX8_G9vO4PCqOfnuEg6NKAKE5C_khyEr7zZ-5A-CHKjxtqQ8ib8RxiRWTDZWXADTWf4KUynAHbCtZN5b3d1H_ugo9tJj_8vM_Z_nCL679kZ36vq95LnuHN8pIAEDTHyfF0Q-XLDE8FpE58SOXRZWgUw" />
+            <div class="absolute inset-0 bg-gradient-to-t from-on-secondary-fixed/40 to-transparent"></div>
+        </div>
+
+        <!-- Lado derecho - Formulario -->
+        <div class="w-full md:w-1/2 bg-surface flex items-center justify-center p-margin-mobile md:p-margin-desktop">
+            <div class="w-full max-w-md space-y-stack-lg">
+
+                <div class="space-y-stack-sm text-center md:text-left">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">Inicia Sesión</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Inicia sesión para gestionar tus pistas
+                        y reservas.</p>
+                </div>
+
+                <!-- Mensaje de error -->
+                @if(error) {
+                <div class="bg-error-container text-on-error-container px-4 py-3 rounded-lg font-body-md">
+                    {{ error }}
+                </div>
+                }
+
+                <div class="space-y-stack-md">
+
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label
+                            class="font-label-bold text-label-bold text-secondary uppercase tracking-wider">Email</label>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                            <input type="email" [(ngModel)]="email" placeholder="nombre@ejemplo.com"
+                                class="w-full pl-12 pr-4 py-4 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary transition-all outline-none font-body-md" />
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label
+                                class="font-label-bold text-label-bold text-secondary uppercase tracking-wider">Contraseña</label>
+                            <a href="#" class="text-[12px] font-label-bold text-primary hover:underline">¿Olvidaste tu
+                                contraseña?</a>
+                        </div>
+                        <div class="relative">
+                            <span
+                                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                            <input type="password" [(ngModel)]="password" placeholder="••••••••"
+                                class="w-full pl-12 pr-4 py-4 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary transition-all outline-none font-body-md" />
+                        </div>
+                    </div>
+
+                    <!-- Botón login -->
+                    <button (click)="login()" [disabled]="cargando"
+                        class="w-full bg-primary-container text-on-primary-fixed font-headline-md text-headline-md py-stack-md rounded-lg shadow-sm hover:brightness-105 active:scale-[0.98] transition-all uppercase tracking-tight flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ cargando ? 'Accediendo...' : 'ACCEDER' }}
+                        <span class="material-symbols-outlined">trending_flat</span>
+                    </button>
+
+                </div>
+
+                <div class="pt-stack-md border-t border-outline-variant/30 text-center">
+                    <p class="font-body-md text-on-surface-variant">
+                        ¿Aún no eres parte del club?
+                        <a routerLink="/register" class="font-label-bold text-primary hover:underline ml-1">Crear
+                            cuenta</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant/20">
+    <div
+        class="max-w-container-max mx-auto py-stack-md px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-on-surface-variant/60 font-label-bold">
+        <p>© 2024 PadelPro High-Performance. Todos los derechos reservados.</p>
+        <div class="flex gap-stack-md">
+            <a href="#" class="hover:text-primary transition-colors">Privacidad</a>
+            <a href="#" class="hover:text-primary transition-colors">Términos</a>
+        </div>
+    </div>
+</footer>
